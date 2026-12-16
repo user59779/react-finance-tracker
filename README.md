@@ -1,75 +1,144 @@
-# React + TypeScript + Vite
+# React Finance Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive personal finance tracking application built with React, TypeScript, and Tailwind CSS.
 
-Currently, two official plugins are available:
+The application allows users to manage their income, expenses, budgets, and financial goals through a clean dashboard with interactive charts and statistics.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Dashboard** — overview of income, expenses, balance, and recent transactions.
+- **Transactions** — add, edit, delete, and browse income and expense records.
+- **Categories** — organize transactions into customizable income and expense categories.
+- **Budgets** — set monthly spending limits and track expenses against budgets.
+- **Financial Goals** — create savings goals and track progress with contributions.
+- **Statistics** — visualize financial data using interactive charts.
+- **Date Filtering** — filter financial information by selected periods.
+- **Pagination** — navigate through transaction records.
+- **Dark and Light Themes** — switch between application themes.
+- **Responsive Design** — optimized for desktop, tablet, and mobile devices.
+- **Local Storage** — application data is persisted in the browser.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React
+- TypeScript
+- Vite
+- React Router
+- Zustand
+- Tailwind CSS v4
+- Recharts
+- HTML5
+- CSS3
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Prerequisites
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Make sure you have installed:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js (a recent LTS version)
+- npm
+- Git
 
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/react-finance-tracker.git
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+1. Navigate to the project directory:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+cd react-finance-tracker
 ```
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+1. Start the development server:
+
+```bash
+npm run dev
+```
+
+1. Open the local URL displayed in your terminal (usually `http://localhost:5173`).
+
+### Production Build
+
+To create an optimized production build:
+
+```bash
+npm run build
+```
+
+The generated files will be available in the `dist` directory.
+
+To preview the production build locally:
+
+```bash
+npm run preview
+```
+
+## Data Storage
+
+This application uses the browser's `localStorage` through Zustand persistence.
+
+This means:
+
+- Data remains available after refreshing the page.
+- Data is stored locally in the user's browser.
+- Different browsers and devices have separate data.
+- Clearing browser storage may remove saved application data.
+
+The application currently uses frontend-only data storage. It does not require a backend API or database.
+
+## Project Structure
+
+```text
+src/
+├── app/
+├── components/
+│   ├── ui/
+│   └── layout/
+├── pages/
+├── features/
+│   ├── transactions/
+│   │   ├── components/
+│   │   └── data/
+│   ├── categories/
+│   │   ├── components/
+│   │   └── data/
+│   ├── budgets/
+│   │   ├── components/
+│   │   ├── data/
+│   │   └── utils/
+│   └── goals/
+│       ├── components/
+│       └── utils/
+├── stores/
+├── hooks/
+├── types/
+├── utils/
+└── lib/
+```
+
+## Future Improvements
+
+- Backend API integration.
+- User authentication.
+- Cloud database storage.
+- Synchronization across devices.
+- Financial reports and data export.
+
+## Author
+
+Developed as a portfolio project to demonstrate frontend development skills with React and TypeScript.
+
+## License
+
+This project is available for educational and portfolio demonstration purposes.
